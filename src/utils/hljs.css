@@ -1,0 +1,21 @@
+.hljs-log-datetime {
+	color: #808080 !important;
+}
+.hljs-log-info {
+	color: #569cd6 !important;
+}
+.hljs-log-debug {
+	color: #6a9955 !important;
+}
+.hljs-log-trace {
+	color: #608b4e !important;
+}
+.hljs-log-warn {
+	color: #ce9178 !important;
+}
+.hljs-log-error {
+	color: #f44747 !important;
+}
+.hljs-log-message {
+	color: #81a1c1 !important;
+}

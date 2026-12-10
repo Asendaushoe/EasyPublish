@@ -1,0 +1,10 @@
+
+[[permission]]
+identifier = "allow-control"
+description = "Enables the create, show, hide, destroy command."
+commands.allow = ["create", "show", "hide", "destroy"]
+
+[[permission]]
+identifier = "deny-control"
+description = "Denies the create, show, hide, destroy command."
+commands.deny = ["create", "show", "hide", "destroy"]

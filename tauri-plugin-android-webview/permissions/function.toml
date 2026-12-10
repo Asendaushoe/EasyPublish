@@ -1,0 +1,10 @@
+
+[[permission]]
+identifier = "allow-function"
+description = "Enables the loadurl, inject, set_cookies, get_cookies, remove_cookies command."
+commands.allow = ["loadurl", "inject", "set_cookies", "get_cookies", "remove_cookies"]
+
+[[permission]]
+identifier = "deny-function"
+description = "Denies the loadurl, inject, set_cookies, get_cookies, remove_cookies command."
+commands.deny = ["loadurl", "inject", "set_cookies", "get_cookies", "remove_cookies"]
