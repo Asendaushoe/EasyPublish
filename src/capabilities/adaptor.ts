@@ -2,8 +2,6 @@ import { DefineComponent, MaybeRef } from 'vue';
 import { AccountConstants, TaskConstants, AdaptorConstants } from '../utils/constants';
 export { AccountConstants, TaskConstants, AdaptorConstants } from '../utils/constants';
 export { Client, ResponseType } from './network';
-import { AccountSecret } from './storage';
-export type { AccountSecret } from './storage';
 export { default as createValidationWebview } from './validation';
 export { format } from '../utils/universal';
 
@@ -80,7 +78,7 @@ interface AdaptorStatic<T extends AdaptorInstance = AdaptorInstance> {
 	readonly format: 'html' | 'markdown' | 'bbcode';
 	readonly defaultConfig: any;
 	readonly component: ComponentType | null;
-	create(adaptorConfig: any, cookies: string, secret: AccountSecret): Promise<T>;
+	create(adaptorConfig: any, cookies: string, secret: AccountConstants.AccountSecret): Promise<T>;
 }
 //装饰器强制类型检查
 export function Adaptor<I extends AdaptorInstance, T extends AdaptorStatic<I>>(_constructor: T) {}

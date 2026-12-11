@@ -8,7 +8,6 @@ import {
 	TaskConstants,
 	AdaptorConstants,
 	createValidationWebview,
-	AccountSecret,
 } from '../../adaptor.ts';
 import { info, error, debug } from '@tauri-apps/plugin-log';
 import Acgnxg from './Acgnxg.vue';
@@ -45,11 +44,15 @@ export default class AcgnxgAdaptor {
 
 	constructor(
 		private client: Client,
-		private secret: AccountSecret,
+		private secret: AccountConstants.AccountSecret,
 		private cookies: string,
 	) {}
 
-	static async create(_adaptorConfig: AdaptorConfig, cookies: string, secret: AccountSecret) {
+	static async create(
+		_adaptorConfig: AdaptorConfig,
+		cookies: string,
+		secret: AccountConstants.AccountSecret,
+	) {
 		const client = await Client.create(this.baseUrl, cookies);
 		if (client) return new AcgnxgAdaptor(client, secret, cookies);
 		else throw new CreateClientException();

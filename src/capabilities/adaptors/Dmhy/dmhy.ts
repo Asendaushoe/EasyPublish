@@ -10,7 +10,6 @@ import {
 	TaskConstants,
 	AdaptorConstants,
 	LoginResponse,
-	AccountSecret,
 } from '../../adaptor';
 import { globalModal } from '../../validation.ts';
 import Dmhy from './Dmhy.vue';
@@ -50,10 +49,14 @@ export default class DmhyAdaptor {
 
 	constructor(
 		private client: Client,
-		private secret: AccountSecret,
+		private secret: AccountConstants.AccountSecret,
 	) {}
 
-	static async create(_adaptorConfig: AdaptorConfig, cookies: string, secret: AccountSecret) {
+	static async create(
+		_adaptorConfig: AdaptorConfig,
+		cookies: string,
+		secret: AccountConstants.AccountSecret,
+	) {
 		const client = await Client.create(this.baseUrl, cookies);
 		if (client) return new DmhyAdaptor(client, secret);
 		else throw new CreateClientException();
