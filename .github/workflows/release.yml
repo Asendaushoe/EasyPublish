@@ -104,6 +104,7 @@ jobs:
         with:
           args: ${{ matrix.args }}
           mobile: ${{ matrix.mobile }}
+          uploadWorkflowArtifacts: true
 
       - name: 'pack portable'
         if: matrix.platform == 'windows-latest'
