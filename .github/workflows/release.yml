@@ -87,8 +87,10 @@ jobs:
           npm install
 
       - id: package-version
-        if: matrix.platform == 'windows-latest'
-        uses: martinbeentjes/npm-get-version-action@v1.3.1
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "current-version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - if: matrix.mobile == 'android'
         run: |
@@ -133,7 +135,10 @@ jobs:
           path: release
 
       - id: package-version
-        uses: martinbeentjes/npm-get-version-action@v1.3.1
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "current-version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - uses: softprops/action-gh-release@v2
         with:
