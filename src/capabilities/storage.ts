@@ -39,17 +39,9 @@ export class ApplicationConfig {
 	}
 }
 
-export interface AccountSecret {
-	key: string;
-	username: string;
-	password: string;
-	uid: string;
-	token: string;
-}
-
 export interface Credential {
 	name: string;
-	accounts: AccountSecret[];
+	accounts: AccountConstants.AccountSecret[];
 }
 
 type CookieStore = Record<string, Record<string, string>>;
@@ -58,7 +50,7 @@ type CookieStore = Record<string, Record<string, string>>;
 export class UserCredential {
 	private credentials: Credential[] = [];
 	public defaultCredential = 'default';
-	private emptyAccount = (key: string): AccountSecret => {
+	private emptyAccount = (key: string): AccountConstants.AccountSecret => {
 		return {
 			key,
 			username: '',
@@ -111,7 +103,11 @@ export class UserCredential {
 	}
 
 	//设置数据
-	public set(site: string, value: AccountSecret, credential = this.defaultCredential) {
+	public set(
+		site: string,
+		value: AccountConstants.AccountSecret,
+		credential = this.defaultCredential,
+	) {
 		let cred = this.credentials.find(value => value.name === credential);
 		if (!cred) {
 			cred = { name: credential, accounts: [] };

@@ -94,6 +94,14 @@ export namespace AccountConstants {
 		Incorrect,
 	}
 
+	export interface AccountSecret {
+		key: string;
+		username: string;
+		password: string;
+		uid: string;
+		token: string;
+	}
+
 	export enum ApiStatus {
 		Available,
 		Unavailable,

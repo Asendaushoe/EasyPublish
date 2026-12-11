@@ -7,7 +7,6 @@ import {
 	TaskConstants,
 	AdaptorConstants,
 	format,
-	AccountSecret,
 } from '../../adaptor';
 import { info, error, debug } from '@tauri-apps/plugin-log';
 import Bangumi from './Bangumi.vue';
@@ -38,10 +37,14 @@ export default class BangumiAdaptor {
 
 	constructor(
 		private client: Client,
-		private secret: AccountSecret,
+		private secret: AccountConstants.AccountSecret,
 	) {}
 
-	static async create(_adaptorConfig: AdaptorConfig, cookies: string, secret: AccountSecret) {
+	static async create(
+		_adaptorConfig: AdaptorConfig,
+		cookies: string,
+		secret: AccountConstants.AccountSecret,
+	) {
 		const client = await Client.create(this.baseUrl, cookies);
 		if (client) return new BangumiAdaptor(client, secret);
 		else throw new CreateClientException();
