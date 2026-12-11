@@ -158,7 +158,19 @@
 		await debug(
 			`Updating config for site "${account.key}" with credential "${currentCredential.value}".`,
 		);
-		await userConf.set(account.key, { ...account, config }, currentCredential.value);
+		await userConf.set(
+			account.key,
+			{
+				config,
+				key: account.key,
+				apiPreference: account.apiPreference,
+				recordTime: account.recordTime,
+				accountStatus: account.accountStatus,
+				apiStatus: account.apiStatus,
+				enabled: account.enabled,
+			},
+			currentCredential.value,
+		);
 		await info(
 			`Config for site "${account.key}" updated with credential "${currentCredential.value}".`,
 		);
