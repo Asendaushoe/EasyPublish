@@ -49,7 +49,7 @@ export default {
 		requireRestart: '该设置将在应用重启后生效',
 		about: '关于',
 		appDesc:
-			'EasyPublish Neo 是一个基于 Tauri 2 + Vue 的一站式发布应用，支持向主流 BT 站点提交和修改发布内容。',
+			'EasyPublish Neo 是一个基于 Tauri 2 + Vue 3 的一站式发布应用，支持向主流 BT 站点提交和修改发布内容。',
 		information_1:
 			'本项目提供对萌番组、动漫花园、末日动漫、ACG.RIP 和 Nyaa 的支持，允许您快速发布种子和修改已经发布的种子。除通用功能外，EasyPublish 还集成了一套 VCB-Studio 发布工作流。',
 		information_2: '仅供学习与交流使用，请勿用于非法用途。',
@@ -253,7 +253,7 @@ export default {
 			collection: '季度全集',
 			comic: '漫画',
 			cht: '港台原版',
-			jap: ' 日文原版',
+			jap: '日文原版',
 			music: '音乐',
 			anisong: '动漫音乐',
 			doujin: '同人音乐',
