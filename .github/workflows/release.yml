@@ -145,5 +145,4 @@ jobs:
         with:
           files: release/*
           body_path: ./CHANGELOG.md
-          generate_release_notes: true
           tag_name: 'v${{ steps.package-version.outputs.current-version }}'
