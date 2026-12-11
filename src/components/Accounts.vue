@@ -494,7 +494,7 @@
 					style="width: 90px"
 					v-model:value="account.apiPreference"
 					:options="AccountConstants.apiPreferenceOptions(t)"
-					@update:value="updateAccountCredential(account)"
+					@update:value="updateAccountConfig(account)"
 				/>
 			</n-flex>
 			<n-flex class="card-container">
