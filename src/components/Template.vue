@@ -222,7 +222,14 @@
 			{{ t('template.editTemplate') }}
 		</n-text>
 	</n-h1>
-	<n-form ref="form" :model="templateinfo" :rules="rules" label-width="auto" label-placement="left">
+	<n-form
+		ref="form"
+		:model="templateinfo"
+		:rules="rules"
+		label-width="auto"
+		label-placement="left"
+		require-mark-placement="left"
+	>
 		<n-form-item :label="t('template.credential')" path="credential">
 			<n-select
 				v-model:value="templateinfo.credential"

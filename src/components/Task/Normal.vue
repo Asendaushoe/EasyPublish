@@ -260,7 +260,14 @@
 	<n-h1 prefix="bar" align-text>
 		{{ t('task.editTaskConfig') }}
 	</n-h1>
-	<n-form ref="form" :model="taskConfig" :rules="rules" label-width="auto" label-placement="left">
+	<n-form
+		ref="form"
+		:model="taskConfig"
+		:rules="rules"
+		label-width="auto"
+		label-placement="left"
+		require-mark-placement="left"
+	>
 		<n-form-item :label="t('task.credential')" path="credential">
 			<n-select
 				v-model:value="taskConfig.credential"
