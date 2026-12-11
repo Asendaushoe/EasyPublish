@@ -65,7 +65,7 @@
 		<n-button
 			secondary
 			type="primary"
-			@click="router.push({ name: 'Task', params: { time: Date.now() } })"
+			@click="router.push({ name: 'NormalEdit', params: { time: Date.now() } })"
 		>
 			<div style="margin-left: 20px">
 				<n-h2>
