@@ -49,7 +49,7 @@ export default {
 		requireRestart: 'This setting will take effect after the application restarts',
 		about: 'About',
 		appDesc:
-			'EasyPublish Neo is an all-in-one publishing application built on Tauri 2, supporting submission and modification of releases on mainstream BT sites.',
+			'EasyPublish Neo is an all-in-one publishing application built on Tauri 2 and Vue 3, supporting submission and modification of releases on mainstream BT sites.',
 		information_1:
 			'This project supports Bangumi, DMHY, AcgnX, ACG.RIP and Nyaa, allowing you to quickly publish torrents and modify already published torrents. In addition to general features, EasyPublish also integrates a VCB-Studio release workflow.',
 		information_2: 'For learning and exchange purposes only. Do not use for illegal purposes.',
