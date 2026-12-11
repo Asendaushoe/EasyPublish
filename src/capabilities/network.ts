@@ -76,10 +76,10 @@ export class Client {
 	}
 
 	//将指定的cookie写入client
-	public async setCookies(cookiesStr: string) {
+	public async setCookies(cookie: string) {
 		try {
 			await debug('Setting client cookie.');
-			await invoke('import_cookies', { id: this.clientID, cookiesStr });
+			await invoke('import_cookies', { id: this.clientID, cookiesStr: cookie });
 			await debug('Client cookie set.');
 		} catch {
 			await error('Failed to set client cookie.');
