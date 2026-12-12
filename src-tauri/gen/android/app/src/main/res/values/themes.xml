@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.easypublish2" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/app_background</item>
+    </style>
+
+    <style name="LaunchTheme" parent="Theme.easypublish2">
+        <item name="android:windowBackground">@color/app_background</item>
+    </style>
+</resources>

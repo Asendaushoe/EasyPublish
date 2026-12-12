@@ -1,0 +1,2 @@
+[libraries]
+rustls-platform-verifier = { group = "rustls", name = "rustls-platform-verifier" }

@@ -1,0 +1,65 @@
+[package]
+name = "EasyPublish2"
+version = "2.0.0"
+description = "A Tauri App"
+authors = ["Asendaushoe"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "easypublish2_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["unstable", "rustls-tls", "devtools"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-os = "2"
+tauri-plugin-log = "2"
+tauri-plugin-store = "2"
+tauri-plugin-fs = "2"
+chrono = "0.4.45"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-dialog = "2"
+cookie_store = {version="0.22.1"}
+anyhow = "1.0.104"
+parking_lot = "0.12.5"
+reqwest = { version = "0.13.4", features = ["cookies", "json", "multipart", "stream", "socks" ] }
+keyring-core = "1.0.0"
+tauri-plugin-process = "2"
+url = "2.5.8"
+chacha20poly1305 = { version = "0.11.0", features = ["getrandom"] }
+lava_torrent = "0.11.1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+tauri-plugin-android-webview = { version = "0.1.0", path = "../tauri-plugin-android-webview" }
+jni = "0.22.4"
+ndk-context = "0.1.1"
+android-native-keyring-store = "1.0.0"
+rustls-platform-verifier = "0.7.1"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = "1.0.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus-secret-service-keyring-store = { version = "1.0.0", features = ["crypto-rust"] }
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+apple-native-keyring-store = { version = "1.0.1", optional = true }
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
