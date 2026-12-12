@@ -39,12 +39,16 @@ android {
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
     }
     signingConfigs {
-        create("release") {
-            val storeFilePath = System.getenv("KEYSTORE_PATH")
-            storeFile = file(storeFilePath)
-            storePassword = System.getenv("SIGNING_PASSWORD")
-            keyAlias = "upload"
-            keyPassword = System.getenv("SIGNING_PASSWORD")
+        val path = System.getenv("KEYSTORE_PATH")
+        val password = System.getenv("SIGNING_PASSWORD")
+
+        if (!path.isNullOrBlank() && !password.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(path)
+                storePassword = password
+                keyAlias = "upload"
+                keyPassword = password
+            }
         }
     }
     buildTypes {
@@ -62,7 +66,10 @@ android {
         }
         getByName("release") {
             isMinifyEnabled = true
-            signingConfig = signingConfigs.getByName("release")
+            val releaseSigning = signingConfigs.findByName("release")
+            if (releaseSigning != null) {
+                signingConfig = releaseSigning
+            }
             proguardFiles(
                 *fileTree(".") { include("**/*.pro") }
                     .plus(getDefaultProguardFile("proguard-android-optimize.txt"))
