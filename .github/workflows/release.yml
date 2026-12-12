@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           echo "VITE_COMMIT_HASH=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
-          echo "VITE_BUILD_TIME=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')" >> $GITHUB_ENV
+          echo "VITE_BUILD_TIME=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> $GITHUB_ENV
 
       # rust
       - name: install Rust stable (desktop)
@@ -86,12 +86,6 @@ jobs:
         run: |
           npm install
 
-      - id: package-version
-        shell: bash
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          echo "current-version=$VERSION" >> "$GITHUB_OUTPUT"
-
       - if: matrix.mobile == 'android'
         run: |
           echo "${{ secrets.KEYSTORE }}" | base64 -d > $RUNNER_TEMP/keystore.kjs
@@ -111,7 +105,7 @@ jobs:
         id: pack
         shell: pwsh
         run: |
-          $zip = "EasyPublish_${{ steps.package-version.outputs.current-version }}_x64-portable.zip"
+          $zip = "windows-x64-portable.zip"
           Compress-Archive -Path ./src-tauri/target/release/EasyPublish2.exe -DestinationPath "$zip" -Force
           "zip-name=$zip" >> $env:GITHUB_OUTPUT
 
@@ -119,7 +113,7 @@ jobs:
         if: matrix.platform == 'windows-latest'
         with:
           name: 'windows-x64-zip'
-          path: ${{steps.pack.outputs.zip-name}}
+          path: 'windows-x64-portable.zip'
 
   release:
     needs: build
@@ -142,7 +136,8 @@ jobs:
           echo "current-version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - run: |
-          mv release/app-arm64-release.apk release/EasyPublish_${{ steps.package-version.outputs.current-version }}_arm64-v8a.apk
+          mv "release/app-arm64-release.apk" "release/EasyPublish_${{ steps.package-version.outputs.current-version }}_arm64-v8a.apk"
+          mv "release/windows-x64-portable.zip" "release/EasyPublish_${{ steps.package-version.outputs.current-version }}_x64-portable.zip"
 
       - uses: softprops/action-gh-release@v2
         with:
