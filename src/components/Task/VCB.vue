@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { computed, nextTick, onBeforeUpdate, ref, toValue, useTemplateRef } from 'vue';
 	import { useI18n } from 'vue-i18n';
-	import { TaskConstants, VCBConstants } from '../../utils/constants';
+	import { TaskConstants, VCBConstants } from '../../constants.ts';
 	import { taskInfo, TaskInfo, userConf, userCred } from '../../capabilities/storage';
 	import {
 		ArrowUpload20Regular,

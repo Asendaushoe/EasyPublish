@@ -8,7 +8,7 @@
 	} from '@vicons/fluent';
 	import { DataTableColumn, NButton } from 'naive-ui';
 	import { useI18n } from 'vue-i18n';
-	import { TaskConstants } from '../utils/constants';
+	import { TaskConstants } from '../constants';
 	import { templateInfo } from '../capabilities/storage';
 
 	//国际化插件

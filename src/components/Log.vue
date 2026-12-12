@@ -11,7 +11,7 @@
 	import { writeText } from '@tauri-apps/plugin-clipboard-manager';
 	import { useMessage, NScrollbar } from 'naive-ui';
 	import { ApplicationLog } from '../capabilities/log';
-	import { LogConstants } from '../utils/constants';
+	import { LogConstants } from '../constants';
 	import { saveLogToFile } from '../capabilities/fsopt';
 
 	const { t } = useI18n();

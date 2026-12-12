@@ -11,7 +11,7 @@
 		useMessage,
 	} from 'naive-ui';
 	import { useI18n } from 'vue-i18n';
-	import { AccountConstants, AdaptorConstants, TaskConstants } from '../../utils/constants';
+	import { AccountConstants, AdaptorConstants, TaskConstants } from '../../constants';
 	import { h, ref } from 'vue';
 	import { useRouter } from 'vue-router';
 	import {

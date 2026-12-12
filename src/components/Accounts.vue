@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { useI18n } from 'vue-i18n';
 	import { ref } from 'vue';
-	import { AccountConstants } from '../utils/constants';
+	import { AccountConstants } from '../constants';
 	import {
 		CheckmarkCircle20Filled,
 		CloudOff20Regular,

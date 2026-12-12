@@ -2,7 +2,7 @@
 	import { useI18n } from 'vue-i18n';
 	import { Search20Regular, TaskListSquareAdd20Regular } from '@vicons/fluent';
 	import { h, ref } from 'vue';
-	import { TaskConstants } from '../utils/constants';
+	import { TaskConstants } from '../constants';
 	import { DataTableColumn, NButton, NTag, NTime, SelectOption, useMessage } from 'naive-ui';
 	import { useRouter } from 'vue-router';
 	import { debug, info } from '@tauri-apps/plugin-log';

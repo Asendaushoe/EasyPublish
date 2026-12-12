@@ -1,6 +1,6 @@
 <script setup lang="ts">
 	import { useI18n } from 'vue-i18n';
-	import { AdaptorConstants, TaskConstants, VCBConstants } from '../../utils/constants';
+	import { AdaptorConstants, TaskConstants, VCBConstants } from '../../constants';
 	import { TaskInfo, taskInfo, userConf } from '../../capabilities/storage';
 	import { ChevronLeft20Regular, ChevronRight20Regular } from '@vicons/fluent';
 	import { ref } from 'vue';

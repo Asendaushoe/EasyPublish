@@ -35,7 +35,7 @@
 	import { info, error } from '@tauri-apps/plugin-log';
 	import { useSwipe, type UseSwipeDirection } from '@vueuse/core';
 	import hljs from './utils/hljs';
-	import { GlobalConstants } from './utils/constants';
+	import { GlobalConstants } from './constants';
 	import { appConf } from './capabilities/storage';
 	import { format } from './utils/universal';
 	import { exit } from '@tauri-apps/plugin-process';

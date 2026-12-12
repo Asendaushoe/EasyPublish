@@ -1,7 +1,7 @@
 import { error, info, warn } from '@tauri-apps/plugin-log';
 import { Client, networkConfig, ResponseType } from '../../capabilities/network';
 import { TaskInfo, userCred } from '../../capabilities/storage';
-import { VCBConstants } from '../../utils/constants';
+import { VCBConstants } from '../../constants';
 import { format } from '../../utils/universal';
 import { invoke } from '@tauri-apps/api/core';
 import { globalMessage } from '../../capabilities/validation';

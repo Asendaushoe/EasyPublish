@@ -1,6 +1,6 @@
 import { createMemoryHistory, createRouter, RouteRecordRaw } from 'vue-router';
 import { taskInfo } from './capabilities/storage';
-import { TaskConstants } from './utils/constants';
+import { TaskConstants } from './constants.ts';
 
 import Home from './components/Home.vue';
 import Settings from './components/Settings.vue';

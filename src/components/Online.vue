@@ -2,7 +2,7 @@
 	import { computed, h, onMounted, ref } from 'vue';
 	import { useI18n } from 'vue-i18n';
 	import { Filter20Regular, DocumentSync20Regular, ArrowUpload20Regular } from '@vicons/fluent';
-	import { AdaptorConstants } from '../utils/constants';
+	import { AdaptorConstants } from '../constants';
 	import { DataTableColumn, NButton, SelectOption, useMessage } from 'naive-ui';
 	import { openUrl } from '@tauri-apps/plugin-opener';
 	import { appConf, userConf, userCred } from '../capabilities/storage';

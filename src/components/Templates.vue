@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { DataTableColumn, NButton, NTag } from 'naive-ui';
 	import { useI18n } from 'vue-i18n';
-	import { TaskConstants } from '../utils/constants';
+	import { TaskConstants } from '../constants';
 	import { h, ref } from 'vue';
 	import { useRouter } from 'vue-router';
 	import { templateInfo } from '../capabilities/storage';

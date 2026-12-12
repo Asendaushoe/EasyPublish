@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { ref } from 'vue';
 	import { useI18n } from 'vue-i18n';
-	import { TaskConstants } from '../../utils/constants';
+	import { TaskConstants } from '../../constants';
 	import { TaskInfo, taskInfo, templateInfo, userConf } from '../../capabilities/storage';
 	import { UploadFileInfo, useMessage } from 'naive-ui';
 	import { convertPathsToTree, PathItem, TreeNode } from '../../utils/torrentConverter';

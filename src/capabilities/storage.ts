@@ -2,7 +2,7 @@
 
 import { LazyStore } from '@tauri-apps/plugin-store';
 import { info, error, debug } from '@tauri-apps/plugin-log';
-import { GlobalConstants, TaskConstants, AccountConstants, VCBConstants } from '../utils/constants';
+import { GlobalConstants, TaskConstants, AccountConstants, VCBConstants } from '../constants';
 import { invoke } from '@tauri-apps/api/core';
 import {
 	BaseDirectory,

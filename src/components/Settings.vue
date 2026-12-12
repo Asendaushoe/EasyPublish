@@ -6,7 +6,7 @@
 	import { invoke } from '@tauri-apps/api/core';
 	import { openUrl } from '@tauri-apps/plugin-opener';
 	import { Apps24Regular, Globe20Regular, Info20Regular, Open20Regular } from '@vicons/fluent';
-	import { GlobalConstants, SettingsConstants } from '../utils/constants';
+	import { GlobalConstants, SettingsConstants } from '../constants';
 	import icon from '../assets/icon.png';
 	import { appConf } from '../capabilities/storage';
 	import { networkConfig } from '../capabilities/network';

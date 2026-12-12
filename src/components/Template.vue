@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { computed, onBeforeUpdate, ref, toValue, useTemplateRef } from 'vue';
 	import { useI18n } from 'vue-i18n';
-	import { TaskConstants } from '../utils/constants';
+	import { TaskConstants } from '../constants';
 	import { templateInfo, userConf, userCred } from '../capabilities/storage';
 	import { FormInst, FormItemRule, FormRules, useMessage } from 'naive-ui';
 	import { loadIntroduction } from '../capabilities/fsopt';

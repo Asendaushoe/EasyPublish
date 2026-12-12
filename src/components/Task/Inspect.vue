@@ -7,7 +7,7 @@
 		TextEditStyle20Filled,
 		ArrowDownload20Regular,
 	} from '@vicons/fluent';
-	import { TaskConstants } from '../../utils/constants';
+	import { TaskConstants } from '../../constants';
 	import { taskInfo, TaskInfo, userConf } from '../../capabilities/storage';
 	import { ref } from 'vue';
 	import { UploadFileInfo, useMessage } from 'naive-ui';

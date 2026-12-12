@@ -6,7 +6,7 @@ import { appConf, userCred, userConf, taskInfo, templateInfo } from './capabilit
 import { networkConfig } from './capabilities/network.ts';
 import { attachConsole } from '@tauri-apps/plugin-log';
 import { type as getOS } from '@tauri-apps/plugin-os';
-import { GlobalConstants } from './utils/constants.ts';
+import { GlobalConstants } from './constants.ts';
 import Codemirror from './utils/Codemirror.vue';
 import './utils/hljs.css';
 

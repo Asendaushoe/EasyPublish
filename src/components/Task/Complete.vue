@@ -5,7 +5,7 @@
 	import { writeText } from '@tauri-apps/plugin-clipboard-manager';
 	import { ClipboardTextLtr20Regular, ChevronLeft20Regular } from '@vicons/fluent';
 	import { h, ref } from 'vue';
-	import { TaskConstants } from '../../utils/constants';
+	import { TaskConstants } from '../../constants';
 	import { useRouter } from 'vue-router';
 	import { warn } from '@tauri-apps/plugin-log';
 	import { taskInfo } from '../../capabilities/storage';

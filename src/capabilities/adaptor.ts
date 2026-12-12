@@ -1,6 +1,6 @@
 import { DefineComponent, MaybeRef } from 'vue';
-import { AccountConstants, TaskConstants, AdaptorConstants } from '../utils/constants';
-export { AccountConstants, TaskConstants, AdaptorConstants } from '../utils/constants';
+import { AccountConstants, TaskConstants, AdaptorConstants } from '../constants';
+export { AccountConstants, TaskConstants, AdaptorConstants } from '../constants';
 export { Client, ResponseType } from './network';
 export { default as createValidationWebview } from './validation';
 export { format } from '../utils/universal';
